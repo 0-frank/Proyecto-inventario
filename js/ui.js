@@ -1,3 +1,5 @@
+import { saveGame } from "./storage.js";
+
 export function showGames(games) {
     const container = document.getElementById("results");
     container.innerHTML = "";
@@ -7,8 +9,15 @@ export function showGames(games) {
 
         div.innerHTML = `
             <h3>${game.name}</h3>
-            <img src="${game.background_image}" width="200">
+            <img src="${game.image}" width="200">
+            <button>Guardar</button>
         `;
+
+        const button = div.querySelector("button");
+        button.addEventListener("click", () => {
+            saveGame(game);
+            alert("Juego guardado en inventario");
+        });
         container.appendChild(div);
     });
 }
