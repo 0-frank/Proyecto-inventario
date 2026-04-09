@@ -15,3 +15,9 @@ btn.addEventListener("click", async () => {
 document.addEventListener("DOMContentLoaded", () => {
     showInventory();
 })
+
+const searchInventory = document.getElementById("searchInventory");
+
+searchInventory.addEventListener("input", (e) => {
+    showInventory(e.target.value);
+})

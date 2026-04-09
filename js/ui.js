@@ -22,11 +22,15 @@ export function showGames(games) {
     });
 }
 
-export function showInventory() {
+export function showInventory(filter = "") {
     const container = document.getElementById("inventory");
     container.innerHTML = "";
 
-    const games = getInventory();
+    let games = getInventory();
+
+    games = games.filter(g =>
+        g.name.toLowerCase().includes(filter.toLocaleLowerCase())
+    );
 
     games.forEach(game => {
         const div = document.createElement("div");
@@ -36,12 +40,11 @@ export function showInventory() {
             <img src="${game.image}" width="150">
             <button>Eliminar</button>
         `;
-        const button = div.querySelector("button");
-
-        button.addEventListener("click", () => {
+        div.querySelector("button").addEventListener("click", () => {
             deleteGame(game.id);
-            showInventory();
+            showInventory(filter);
         });
+
         container.appendChild(div);
     });
 }
