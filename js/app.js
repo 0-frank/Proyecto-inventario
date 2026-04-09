@@ -1,5 +1,5 @@
 import { searchGames } from './api.js';
-import { showGames } from './ui.js';
+import { showGames, showInventory } from './ui.js';
 
 const btn = document.getElementById("btnsearch");
 
@@ -10,4 +10,8 @@ btn.addEventListener("click", async () => {
 
     const games = await searchGames(text);
     showGames(games);
+})
+
+document.addEventListener("DOMContentLoaded", () => {
+    showInventory();
 })
