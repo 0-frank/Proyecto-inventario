@@ -22,6 +22,8 @@ export function showGames(games) {
     });
 }
 
+
+
 export function showInventory(filter = "", onlyFavorites = false) {
     const container = document.getElementById("inventory");
     container.innerHTML = "";
