@@ -62,7 +62,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 });
 
 async function loadGames(page = 1) {
-    const data = await getGames(page, 12);
+    const data = await getGames(page, 16);
 
     showGames(data.results);
 
@@ -94,9 +94,7 @@ function renderPagination(totalPages) {
         btn.textContent = i;
 
         if (i === currentPage) {
-            btn.style.fontWeight = "bold";
-            btn.style.background = "#444";
-            btn.style.color = "white";
+            btn.classList.add("active");
         }
 
         btn.addEventListener("click", () => loadGames(i));

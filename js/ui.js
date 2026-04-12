@@ -9,7 +9,7 @@ export function showGames(games) {
 
         div.innerHTML = `
             <h3>${game.name}</h3>
-            <img src="${game.image}" width="200">
+            <img src="${game.image}">
             <button>Guardar</button>
         `;
 

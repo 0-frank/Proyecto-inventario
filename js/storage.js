@@ -1,12 +1,20 @@
 export function saveGame(game) {
     let inventory = getInventory();
-    inventory.push(game);
-    localStorage.setItem("inventory", JSON.stringify(inventory));
-    if (inventory.some(g => g.id === game.id)) {
-        alert("Este juego ya esta en tu inventario");
+
+    const exists = inventory.some(g => g.id === game.id);
+
+    if (exists) {
+        alert("Este juego ya está en tu inventario");
         return;
     }
+
+    inventory.push(game);
+    localStorage.setItem("inventory", JSON.stringify(inventory));
+
+    alert("Añadido correctamente");
 }
+
+
 
 export function getInventory() {
     return JSON.parse(localStorage.getItem("inventory")) || [];
