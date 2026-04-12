@@ -1,4 +1,4 @@
-import { saveGame, deleteGame, getInventory } from "./storage.js";
+import { saveGame, deleteGame, getInventory, toggleFavorite } from "./storage.js";
 
 export function showGames(games) {
     const container = document.getElementById("results");
@@ -22,7 +22,7 @@ export function showGames(games) {
     });
 }
 
-export function showInventory(filter = "") {
+export function showInventory(filter = "", onlyFavorites = false) {
     const container = document.getElementById("inventory");
     container.innerHTML = "";
 
@@ -32,19 +32,31 @@ export function showInventory(filter = "") {
         g.name.toLowerCase().includes(filter.toLocaleLowerCase())
     );
 
+    if (onlyFavorites) {
+        games = games.filter(g => g.favorite);
+    }
+
+    games.sort((a, b) => b.favorite - a.favorite);
+
+
+
     games.forEach(game => {
         const div = document.createElement("div");
 
         div.innerHTML = `
             <h4>${game.name}</h4>
             <img src="${game.image}" width="150">
-            <button>Eliminar</button>
+            <button class="fav">${game.favorite ? "" : "☆"}</button>
+            <button class="delete">Eliminar</button>   
         `;
-        div.querySelector("button").addEventListener("click", () => {
-            deleteGame(game.id);
-            showInventory(filter);
+        div.querySelector(".fav").addEventListener("click", () => {
+            toggleFavorite(game.id);
+            showInventory(filter, onlyFavorites);
         });
-
+        div.querySelector(".delete").addEventListener("click", () => {
+            deleteGame(game.id);
+            showInventory(filter, onlyFavorites);
+        });
         container.appendChild(div);
     });
 }

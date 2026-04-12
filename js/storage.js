@@ -17,3 +17,15 @@ export function deleteGame(id) {
     inventory = inventory.filter(j => j.id !== id);
     localStorage.setItem("inventory", JSON.stringify(inventory));
 }
+
+export function toggleFavorite(id) {
+    let inventory = getInventory();
+
+    inventory = inventory.map(g => {
+        if (g.id === id) {
+            g.favorite = !g.favorite;
+        }
+        return g;
+    });
+    localStorage.setItem("inventory", JSON.stringify(inventory));
+}

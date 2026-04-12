@@ -33,3 +33,8 @@ body.light #resultados div,
 body.light #inventario div {
     background: white;
 }
+
+button.active {
+    background-color: gold;
+    color: black;
+}
