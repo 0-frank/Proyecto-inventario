@@ -46,7 +46,7 @@ export function showInventory(filter = "", onlyFavorites = false) {
         div.innerHTML = `
             <h4>${game.name}</h4>
             <img src="${game.image}" width="150">
-            <button class="fav">${game.favorite ? "" : "☆"}</button>
+            <button class="fav">${game.favorite ? "⭐" : "☆"}</button>
             <button class="delete">Eliminar</button>   
         `;
         div.querySelector(".fav").addEventListener("click", () => {
