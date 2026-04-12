@@ -16,7 +16,7 @@ export function showGames(games) {
         const button = div.querySelector("button");
         button.addEventListener("click", () => {
             saveGame(game);
-            showInventory();
+
         });
         container.appendChild(div);
     });
